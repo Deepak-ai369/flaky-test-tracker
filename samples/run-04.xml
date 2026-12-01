@@ -1,0 +1,1 @@
+<testsuite><testcase classname="app.AuthTest" name="login"><failure message="timeout"/></testcase><testcase classname="app.OrderTest" name="create"><failure message="NPE"/></testcase><testcase classname="app.UserTest" name="list"/></testsuite>
