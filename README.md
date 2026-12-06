@@ -19,6 +19,16 @@ mkdir out && javac -d out src/main/java/dev/deepak/flaky/FlakyTracker.java
 java -cp out dev.deepak.flaky.FlakyTracker samples
 ```
 
+### Filter by minimum runs
+
+Use `--min-runs` to hide tests with fewer than the specified number of runs.
+
+```bash
+java -cp out dev.deepak.flaky.FlakyTracker samples --min-runs 3
+```
+
+The minimum run count must be a non-negative integer. Without this option, all tests are displayed.
+
 ## Sample output
 
 ```
