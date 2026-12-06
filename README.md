@@ -1,5 +1,7 @@
 # flaky-test-tracker
 
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A test that fails, then passes on re-run, wastes everyone's time. Feed this tool the JUnit XML report from each CI run and it ranks tests by how often their result flips between pass and fail.
 
 - FLAKY: result changed between runs
@@ -25,3 +27,7 @@ app.AuthTest.login                                     4      2      3 FLAKY
 app.OrderTest.create                                   4      4      0 BROKEN
 app.UserTest.list                                      4      0      0 stable
 ```
+
+## License
+
+MIT, see [LICENSE](LICENSE).

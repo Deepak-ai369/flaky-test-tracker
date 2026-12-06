@@ -4,6 +4,25 @@
   <artifactId>flaky-test-tracker</artifactId>
   <version>1.0.0</version>
   <packaging>jar</packaging>
+  <name>flaky-test-tracker</name>
+  <description>Rank flaky tests from JUnit XML reports</description>
+  <url>https://github.com/Deepak-ai369/flaky-test-tracker</url>
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+    </license>
+  </licenses>
+  <developers>
+    <developer>
+      <name>Deepak Adhikari</name>
+      <url>https://github.com/Deepak-ai369</url>
+    </developer>
+  </developers>
+  <scm>
+    <url>https://github.com/Deepak-ai369/flaky-test-tracker</url>
+    <connection>scm:git:https://github.com/Deepak-ai369/flaky-test-tracker.git</connection>
+  </scm>
   <properties>
     <maven.compiler.release>11</maven.compiler.release>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
