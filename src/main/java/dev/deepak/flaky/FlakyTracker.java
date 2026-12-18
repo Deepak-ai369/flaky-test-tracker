@@ -1,19 +1,30 @@
 package dev.deepak.flaky;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.*;
+import java.util.stream.Stream;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.*;
 
-/** Reads JUnit XML reports (one per CI run, sorted by file name) and ranks tests by how often their result flips. */
+/** Reads JUnit XML reports (one per CI run, sorted by relative path) and ranks tests by how often their result flips. */
 public class FlakyTracker {
 
     static class Stat { int runs, fails, flips; Boolean last; }
 
     public static Map<String, Stat> analyze(File dir) throws Exception {
-        File[] files = dir.listFiles((d, n) -> n.endsWith(".xml"));
-        if (files == null || files.length == 0) throw new IllegalArgumentException("No .xml files in " + dir);
-        Arrays.sort(files);
+        List<File> files = new ArrayList<>();
+        if (dir.isDirectory()) {
+            try (Stream<Path> paths = Files.walk(dir.toPath())) {
+                paths.filter(p -> p.toString().endsWith(".xml"))
+                        .filter(Files::isRegularFile)
+                        .sorted()
+                        .map(Path::toFile)
+                        .forEach(files::add);
+            }
+        }
+        if (files.isEmpty()) throw new IllegalArgumentException("No .xml files in " + dir);
         Map<String, Stat> stats = new TreeMap<>();
         for (File f : files) {
             Document doc = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f);
