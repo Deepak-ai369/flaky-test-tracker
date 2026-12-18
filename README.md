@@ -8,7 +8,7 @@ A test that fails, then passes on re-run, wastes everyone's time. Feed this tool
 - BROKEN: failed in every run
 - stable / failing now
 
-Reports are read in file-name order, so name them by run (`run-01.xml`, `run-02.xml`, or a build number with zero padding). Skipped tests are ignored.
+Reports are read recursively in relative path order. Use zero-padded run names for files or folders so the order matches your CI history. Try `java -cp out dev.deepak.flaky.FlakyTracker examples/nested` to compare `run-01/results.xml` with `run-02/results.xml`. Skipped tests are ignored.
 
 No dependencies. Java 11+.
 

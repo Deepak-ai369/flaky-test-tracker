@@ -1,0 +1,1 @@
+<testsuite name="Auth"><testcase classname="app.AuthTest" name="login"/></testsuite>
